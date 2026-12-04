@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Moon</string>
+    <string name="widget_name">Moon phase</string>
+    <string name="widget_description">The moon as it looks right now</string>
+</resources>

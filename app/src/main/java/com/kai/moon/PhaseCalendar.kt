@@ -82,7 +82,7 @@ class PhaseCalendar(context: Context) : LinearLayout(context) {
         LinearLayout(context).apply {
             orientation = VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(0, dp(4), 0, dp(4))
+            setPadding(0, dp(2), 0, dp(2))
             // New/full moon days get their colour; today gets a thicker stroke (white unless it's also an event).
             if (isToday || day.event != null) {
                 background = outline(day.event?.color ?: TODAY_OUTLINE, if (isToday) 1.75 else 1.0)
@@ -100,7 +100,7 @@ class PhaseCalendar(context: Context) : LinearLayout(context) {
                         cornerRadius = dp(10).toFloat()
                         setColor(TEXT)
                     }
-                    setPadding(dp(6), 0, dp(6), 0)
+                    setPadding(dp(5), 0, dp(5), 0)
                 }
             }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
             addView(ImageView(context).apply {
@@ -108,9 +108,9 @@ class PhaseCalendar(context: Context) : LinearLayout(context) {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 adjustViewBounds = true
             }, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(2)
-                leftMargin = dp(4)
-                rightMargin = dp(4)
+                topMargin = dp(1)
+                leftMargin = dp(6)
+                rightMargin = dp(6)
             })
             setOnClickListener { onDayTapped?.invoke(day.date) }
             contentDescription = buildString {
@@ -130,13 +130,13 @@ class PhaseCalendar(context: Context) : LinearLayout(context) {
     private fun row() = LinearLayout(context).apply { orientation = HORIZONTAL }
 
     private fun cell() = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply {
-        setMargins(dp(1), dp(2), dp(1), dp(2))
+        setMargins(dp(1), dp(1), dp(1), dp(1))
     }
 
     private fun label(text: String, color: Int) = TextView(context).apply {
         this.text = text
         setTextColor(color)
-        textSize = 11f
+        textSize = 9.5f
         gravity = Gravity.CENTER
         maxLines = 1
     }

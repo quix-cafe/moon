@@ -37,10 +37,10 @@ object MoonFrames {
     /** Loads the frame for [phase], downsampled to roughly [maxPx]. */
     fun load(context: Context, phase: MoonPhase, maxPx: Int): Bitmap = load(context, indexFor(phase), maxPx)
 
-    /** Loads frame [index] (from [indexFor]), downsampled to roughly [maxPx]. */
+    /** Loads frame [index] (from [indexFor]), downsampled to roughly [maxPx], with user levels applied. */
     fun load(context: Context, index: Int, maxPx: Int): Bitmap {
         val path = "phases/%02d.webp".format(index)
-        return context.assets.open(path).use { stream ->
+        val decoded = context.assets.open(path).use { stream ->
             val opts = BitmapFactory.Options().apply {
                 // Frames are 640px; halve while the result still covers maxPx.
                 var sample = 1
@@ -49,5 +49,6 @@ object MoonFrames {
             }
             BitmapFactory.decodeStream(stream, null, opts)!!
         }
+        return MoonLevels.load(context).apply(decoded)
     }
 }
